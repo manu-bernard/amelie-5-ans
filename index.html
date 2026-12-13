@@ -349,7 +349,7 @@ g=G(.34,22);
 /* le petit mot */
 g=G(.4,23,'drop',4.4);
 {const t=P(g,1432,236,372,10,null,{cls:'tag',anim:'sway2 6s ease-in-out infinite',style:'height:auto;transform-origin:50% -1.56em;'});
- t.innerHTML='<b>Joyeux 5 ans !</b><span>Mercredi, on va tous les deux à Fribourg choisir ton cadeau.</span><i>Parrain ♥</i>';}
+ t.innerHTML='<b>Joyeux 5 ans !</b><span>Mercredi, on va tous les deux choisir ton cadeau.</span><i>Parrain ♥</i>';}
 
 /* le rayon du premier plan */
 g=G(.74,26,'left',1.3);
@@ -364,6 +364,9 @@ P(g,-80,826,2160,340,'<g filter="url(#sh)"><path d="M-80,858 C300,838 700,852 10
 const SK='#f0c4a0',SK2='#f6d2b3';
 g=G(.7,28,'pop',1.7,[985,866],1);
 const sc=document.createElement('div');sc.className='sc';sc.style.cssText='transform:scale(.88);transform-origin:9.85em 8.66em;';g.appendChild(sc);
+{const a1=P(sc,770,540,230,340,null,{origin:[890,866],style:'transform:translate(-.26em,0) scale(1.17);'});
+ const a2=P(a1,770,540,230,340,null,{anim:'hop 3.4s ease-in-out infinite',style:'filter:drop-shadow(.018em 0 0 #fff) drop-shadow(-.018em 0 0 #fff) drop-shadow(0 .018em 0 #fff) drop-shadow(0 -.018em 0 #fff) drop-shadow(0 .05em .07em rgba(42,23,80,.5));'});
+ P(a2,900,660,90,90,`<path d="M920,686 Q952,700 970,733" fill="none" stroke="${SK2}" stroke-width="13" stroke-linecap="round"/>`);}
 P(sc,930,470,290,410,`
  <ellipse cx="1076" cy="868" rx="126" ry="13" fill="#2a5a3c" opacity=".25"/>
  <ellipse cx="1040" cy="862" rx="34" ry="13" fill="#2c2836"/><ellipse cx="1112" cy="862" rx="34" ry="13" fill="#2c2836"/>
@@ -377,9 +380,10 @@ P(sc,930,470,290,410,`
  <path d="M957,712 C956,742 992,752 1076,752 C1160,752 1196,742 1195,712 C1160,728 992,728 957,712Z" fill="#754a30"/>
  <g filter="url(#sh2)"><path d="${heart(1076,640,56)}" fill="#9c6b4c"/></g>
  <g filter="url(#sh2)"><path d="M1016,508 C1020,562 1050,584 1076,584 C1102,584 1132,562 1136,508 C1110,494 1042,494 1016,508Z" fill="#7a4d31"/></g>
- <path d="M1180,560 L1194,690" stroke="#b07a52" stroke-width="5" stroke-linecap="round" opacity=".5"/>`,{origin:[1076,866],anim:'breathe 4.5s ease-in-out infinite'});
+ <path d="M1180,560 L1194,690" stroke="#b07a52" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+ <g filter="url(#sh2)"><circle cx="958" cy="712" r="17" fill="${SK}"/></g>`,{origin:[1076,866],anim:'breathe 4.5s ease-in-out infinite'});
 P(sc,1000,372,150,150,`
- <rect x="1058" y="476" width="36" height="34" rx="10" fill="#e3b48f"/>
+ <rect x="1054" y="478" width="44" height="34" rx="10" fill="#7a4d31"/>
  <ellipse cx="1021" cy="452" rx="9" ry="13" fill="${SK}"/><ellipse cx="1131" cy="452" rx="9" ry="13" fill="${SK}"/>
  <path d="M1027,428 C1014,432 1010,448 1016,460 L1034,452Z" fill="${SK}"/>
  <path d="M1025,462 C1019,472 1021,485 1031,492 L1038,476Z" fill="#2b2326"/>
@@ -388,17 +392,15 @@ P(sc,1000,372,150,150,`
  <path d="M1030,422 C1032,396 1052,382 1066,390 C1074,378 1094,380 1100,392 C1116,388 1130,404 1124,426Z" fill="#352b2f"/></g>
  <path d="M1044,412 C1056,402 1074,400 1088,404" fill="none" stroke="#5a4a50" stroke-width="4" stroke-linecap="round" opacity=".8"/>
  <path d="M1050,430 C1062,424 1080,424 1096,430" fill="none" stroke="#4a3d42" stroke-width="3" stroke-linecap="round" opacity=".7"/>`,{origin:[1076,500],anim:'sway2 5.5s ease-in-out infinite'});
-P(sc,806,852,168,32,'<ellipse cx="890" cy="868" rx="72" ry="11" fill="#1d4630" opacity=".4"/>',{origin:[890,868],anim:'hopsh 3.4s ease-in-out infinite'});
-const amS=P(sc,770,540,230,340,null,{origin:[890,866],style:'transform:scale(1.17);'});
+{const sh=P(sc,806,852,168,32,null,{style:'transform:translate(-.26em,0);'});P(sh,806,852,168,32,'<ellipse cx="890" cy="868" rx="72" ry="11" fill="#1d4630" opacity=".4"/>',{origin:[890,868],anim:'hopsh 3.4s ease-in-out infinite'});}
+const amS=P(sc,770,540,230,340,null,{origin:[890,866],style:'transform:translate(-.26em,0) scale(1.17);'});
 const am=P(amS,770,540,230,340,null,{anim:'hop 3.4s ease-in-out infinite',style:'filter:drop-shadow(.018em 0 0 #fff) drop-shadow(-.018em 0 0 #fff) drop-shadow(0 .018em 0 #fff) drop-shadow(0 -.018em 0 #fff) drop-shadow(0 .05em .07em rgba(42,23,80,.5));'});
+P(am,780,640,100,60,`<path d="M860,686 L814,666" stroke="${SK2}" stroke-width="13" stroke-linecap="round"/><circle cx="809" cy="664" r="8.5" fill="${SK2}"/><path d="M806,662 L792,656" stroke="${SK2}" stroke-width="5.5" stroke-linecap="round"/><path d="M852,678 L812,660" stroke="#fff3b8" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>`,{origin:[860,686],anim:'point 1.3s ease-in-out infinite'});
 P(am,790,600,200,280,`
  <path d="M877,796 L875,850 M903,796 L905,850" stroke="${SK2}" stroke-width="15" stroke-linecap="round"/>
  <path d="M875.5,838 L875,852 M904.5,838 L905,852" stroke="#fff" stroke-width="16"/>
  <ellipse cx="873" cy="860" rx="16" ry="9.5" fill="#ff4f8b"/><ellipse cx="907" cy="860" rx="16" ry="9.5" fill="#ff4f8b"/>
- <path d="M859,864 h28 M893,864 h28" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
- <rect x="883" y="646" width="14" height="20" fill="#eebd9f"/>
- <path d="M922,686 Q946,690 963,703" fill="none" stroke="${SK2}" stroke-width="13" stroke-linecap="round"/>
- <circle cx="966" cy="704" r="15" fill="${SK}"/>
+  <rect x="883" y="646" width="14" height="20" fill="#eebd9f"/>
  <g filter="url(#sh2)"><path d="M860,682 C860,668 872,662 890,662 C908,662 920,668 920,682 L924,754 L856,754Z" fill="#ff9cc0"/><circle cx="861" cy="683" r="13" fill="#ff86b1"/><circle cx="919" cy="683" r="13" fill="#ff86b1"/></g>
  <path d="${heart(890,710,17)}" fill="#ff7aa8"/>
  <path d="M858,692 L856,748" stroke="#fff3b8" stroke-width="4" stroke-linecap="round" opacity=".75"/>`);
@@ -406,7 +408,6 @@ P(am,790,600,200,280,`
  for(let i=0;i<6;i++){const x0=860+10*i,x1=870+10*i,X0=826+128/6*i,X1=826+128/6*(i+1);s+=`<path d="M${x0},748 L${x1},748 L${f1(X1)},804 Q${f1((X0+X1)/2)},816 ${f1(X0)},804Z" fill="${cols[i]}"/>`;}
  s+='</g><rect x="857" y="743" width="66" height="9" rx="4.5" fill="#fff3f7"/><path d="M829,800 L859,752" stroke="#fff3b8" stroke-width="4" stroke-linecap="round" opacity=".7"/>';
  P(am,820,740,140,80,s,{origin:[890,748],anim:'sway 2.2s ease-in-out infinite'});}
-P(am,780,640,100,60,`<path d="M860,686 L814,666" stroke="${SK2}" stroke-width="13" stroke-linecap="round"/><circle cx="809" cy="664" r="8.5" fill="${SK2}"/><path d="M806,662 L792,656" stroke="${SK2}" stroke-width="5.5" stroke-linecap="round"/><path d="M852,678 L812,660" stroke="#fff3b8" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>`,{origin:[860,686],anim:'point 1.3s ease-in-out infinite'});
 {RND();let s='<g filter="url(#sh2)"><circle cx="890" cy="628" r="34" fill="'+SK2+'"/><ellipse cx="890" cy="614" rx="50" ry="46" fill="#a9743f"/>';
  const hc=['#a9743f','#bd8749','#96642f','#cf9a58','#b47d44'];
  for(let i=0;i<40;i++){const a=rnd(0,6.283),r=Math.sqrt(RND())*46,x=890+Math.cos(a)*r*1.14,y=612+Math.sin(a)*r;s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(rnd(10,16))}" fill="${pick(hc)}"/>`;}
