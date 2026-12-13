@@ -50,6 +50,7 @@ body.open .rb{stroke-dashoffset:0!important}
 @keyframes wave{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(16deg)}}
 @keyframes point{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(5deg)}}
 @keyframes hop{0%,62%,100%{transform:translateY(0)}70%{transform:translateY(-.12em)}78%{transform:translateY(0)}86%{transform:translateY(-.07em)}93%{transform:translateY(0)}}
+@keyframes hopsh{0%,62%,100%{transform:scale(1);opacity:1}70%{transform:scale(.72);opacity:.7}78%{transform:scale(1);opacity:1}86%{transform:scale(.84);opacity:.82}93%{transform:scale(1);opacity:1}}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.012,1.02)}}
 @keyframes blink{0%,91%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
 @keyframes flow{to{stroke-dashoffset:-52}}
@@ -387,32 +388,33 @@ P(sc,1000,372,150,150,`
  <path d="M1030,422 C1032,396 1052,382 1066,390 C1074,378 1094,380 1100,392 C1116,388 1130,404 1124,426Z" fill="#352b2f"/></g>
  <path d="M1044,412 C1056,402 1074,400 1088,404" fill="none" stroke="#5a4a50" stroke-width="4" stroke-linecap="round" opacity=".8"/>
  <path d="M1050,430 C1062,424 1080,424 1096,430" fill="none" stroke="#4a3d42" stroke-width="3" stroke-linecap="round" opacity=".7"/>`,{origin:[1076,500],anim:'sway2 5.5s ease-in-out infinite'});
-const am=P(sc,770,540,230,340,null,{anim:'hop 3.4s ease-in-out infinite'});
+P(sc,806,852,168,32,'<ellipse cx="890" cy="868" rx="72" ry="11" fill="#1d4630" opacity=".4"/>',{origin:[890,868],anim:'hopsh 3.4s ease-in-out infinite'});
+const amS=P(sc,770,540,230,340,null,{origin:[890,866],style:'transform:scale(1.17);'});
+const am=P(amS,770,540,230,340,null,{anim:'hop 3.4s ease-in-out infinite',style:'filter:drop-shadow(.018em 0 0 #fff) drop-shadow(-.018em 0 0 #fff) drop-shadow(0 .018em 0 #fff) drop-shadow(0 -.018em 0 #fff) drop-shadow(0 .05em .07em rgba(42,23,80,.5));'});
 P(am,790,600,200,280,`
- <ellipse cx="890" cy="867" rx="62" ry="9" fill="#2a5a3c" opacity=".25"/>
  <path d="M877,796 L875,850 M903,796 L905,850" stroke="${SK2}" stroke-width="15" stroke-linecap="round"/>
  <path d="M875.5,838 L875,852 M904.5,838 L905,852" stroke="#fff" stroke-width="16"/>
- <ellipse cx="873" cy="860" rx="16" ry="9.5" fill="#fff"/><ellipse cx="907" cy="860" rx="16" ry="9.5" fill="#fff"/>
- <path d="M859,862 h28 M893,862 h28" stroke="#ff9fbd" stroke-width="4" stroke-linecap="round"/>
+ <ellipse cx="873" cy="860" rx="16" ry="9.5" fill="#ff4f8b"/><ellipse cx="907" cy="860" rx="16" ry="9.5" fill="#ff4f8b"/>
+ <path d="M859,864 h28 M893,864 h28" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
  <rect x="883" y="646" width="14" height="20" fill="#eebd9f"/>
  <path d="M922,686 Q946,690 963,703" fill="none" stroke="${SK2}" stroke-width="13" stroke-linecap="round"/>
  <circle cx="966" cy="704" r="15" fill="${SK}"/>
- <g filter="url(#sh2)"><path d="M860,682 C860,668 872,662 890,662 C908,662 920,668 920,682 L924,754 L856,754Z" fill="#ffd5e1"/><circle cx="861" cy="683" r="13" fill="#ffcad9"/><circle cx="919" cy="683" r="13" fill="#ffcad9"/></g>
- <path d="${heart(890,710,17)}" fill="#ffbccf"/>
+ <g filter="url(#sh2)"><path d="M860,682 C860,668 872,662 890,662 C908,662 920,668 920,682 L924,754 L856,754Z" fill="#ff9cc0"/><circle cx="861" cy="683" r="13" fill="#ff86b1"/><circle cx="919" cy="683" r="13" fill="#ff86b1"/></g>
+ <path d="${heart(890,710,17)}" fill="#ff7aa8"/>
  <path d="M858,692 L856,748" stroke="#fff3b8" stroke-width="4" stroke-linecap="round" opacity=".75"/>`);
-{const cols=['#ffb3c1','#ffd0a6','#fff0a8','#b8f0c2','#b3dcff','#d6bcff'];let s='<g filter="url(#sh2)">';
+{const cols=['#ff5d7a','#ff9a3d','#ffd93d','#4cd97b','#4aa8ff','#a86bff'];let s='<g filter="url(#sh2)">';
  for(let i=0;i<6;i++){const x0=860+10*i,x1=870+10*i,X0=826+128/6*i,X1=826+128/6*(i+1);s+=`<path d="M${x0},748 L${x1},748 L${f1(X1)},804 Q${f1((X0+X1)/2)},816 ${f1(X0)},804Z" fill="${cols[i]}"/>`;}
  s+='</g><rect x="857" y="743" width="66" height="9" rx="4.5" fill="#fff3f7"/><path d="M829,800 L859,752" stroke="#fff3b8" stroke-width="4" stroke-linecap="round" opacity=".7"/>';
  P(am,820,740,140,80,s,{origin:[890,748],anim:'sway 2.2s ease-in-out infinite'});}
 P(am,780,640,100,60,`<path d="M860,686 L814,666" stroke="${SK2}" stroke-width="13" stroke-linecap="round"/><circle cx="809" cy="664" r="8.5" fill="${SK2}"/><path d="M806,662 L792,656" stroke="${SK2}" stroke-width="5.5" stroke-linecap="round"/><path d="M852,678 L812,660" stroke="#fff3b8" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>`,{origin:[860,686],anim:'point 1.3s ease-in-out infinite'});
-{RND();let s='<g filter="url(#sh2)"><circle cx="890" cy="628" r="34" fill="'+SK2+'"/><ellipse cx="890" cy="614" rx="50" ry="46" fill="#b98b5c"/>';
- const hc=['#b98b5c','#c99b6a','#aa7d50','#d3a877','#bf9060'];
+{RND();let s='<g filter="url(#sh2)"><circle cx="890" cy="628" r="34" fill="'+SK2+'"/><ellipse cx="890" cy="614" rx="50" ry="46" fill="#a9743f"/>';
+ const hc=['#a9743f','#bd8749','#96642f','#cf9a58','#b47d44'];
  for(let i=0;i<40;i++){const a=rnd(0,6.283),r=Math.sqrt(RND())*46,x=890+Math.cos(a)*r*1.14,y=612+Math.sin(a)*r;s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(rnd(10,16))}" fill="${pick(hc)}"/>`;}
  for(let i=0;i<16;i++){const a=i/16*6.283+rnd(-.1,.1),x=890+Math.cos(a)*54,y=612+Math.sin(a)*47;s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(rnd(10,14))}" fill="${pick(hc)}"/>`;}
  s+='</g>';
- for(let i=0;i<15;i++){const a=rnd(0,6.283),r=rnd(8,46),x=890+Math.cos(a)*r*1.1,y=612+Math.sin(a)*r,q=rnd(5,8),rot=rnd(0,360);s+=`<path d="M${f1(x-q)},${f1(y)} a${f1(q)},${f1(q)} 0 1 1 ${f1(q)},${f1(q)}" fill="none" stroke="#e6c090" stroke-width="2.6" stroke-linecap="round" opacity=".85" transform="rotate(${f1(rot)} ${f1(x)} ${f1(y)})"/>`;}
+ for(let i=0;i<15;i++){const a=rnd(0,6.283),r=rnd(8,46),x=890+Math.cos(a)*r*1.1,y=612+Math.sin(a)*r,q=rnd(5,8),rot=rnd(0,360);s+=`<path d="M${f1(x-q)},${f1(y)} a${f1(q)},${f1(q)} 0 1 1 ${f1(q)},${f1(q)}" fill="none" stroke="#f3cf98" stroke-width="2.6" stroke-linecap="round" opacity=".85" transform="rotate(${f1(rot)} ${f1(x)} ${f1(y)})"/>`;}
  s+='<path d="M842,592 C832,608 832,632 842,648" fill="none" stroke="#fff0b8" stroke-width="4.5" stroke-linecap="round" opacity=".6"/>';
- s+='<g filter="url(#sh2)"><path d="M918,580 L896,568 L900,592Z M918,580 L940,570 L936,594Z" fill="#ff8fb5"/><circle cx="918" cy="581" r="6" fill="#ffb3cc"/></g>';
+ s+='<g filter="url(#sh2)"><path d="M918,580 L896,568 L900,592Z M918,580 L940,570 L936,594Z" fill="#ff3d7f"/><circle cx="918" cy="581" r="6" fill="#ff8fb5"/></g>';
  P(am,820,550,140,130,s,{origin:[890,660],anim:'sway2 1.7s ease-in-out infinite'});}
 
 /* licorne */
