@@ -110,7 +110,7 @@ body.open .rb{stroke-dashoffset:0!important}
 #grain{opacity:.2;background-size:220px 220px}
 #hint{display:none;position:absolute;left:50%;bottom:7%;transform:translateX(-50%);background:rgba(58,40,110,.72);color:#fff;font-weight:500;font-size:15px;padding:9px 18px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .8s;pointer-events:none}
 #hint.on{opacity:1}
-#mute{position:absolute;left:max(12px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;border:0;background:rgba(58,40,110,.4);color:#fff;font-size:19px;line-height:40px;opacity:0;pointer-events:none;transition:opacity 1s}
+#mute{display:none;position:absolute;left:max(12px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;border:0;background:rgba(58,40,110,.4);color:#fff;font-size:19px;line-height:40px;opacity:0;pointer-events:none;transition:opacity 1s}
 body.open #mute{opacity:.85;pointer-events:auto}
 
 /* la lettre */
@@ -187,7 +187,6 @@ body.flash #flash{opacity:1;transition:opacity .55s ease-in}
     </svg>
     <button id="seal" aria-label="Ouvrir la lettre"><svg viewBox="0 0 100 100"><path d="M50,88 C4,52 12,10 50,30 C88,10 96,52 50,88Z" fill="#fff5f8"/></svg></button>
   </div>
-  <div class="tap"><span>👆</span></div>
 </div>
 <div id="flash"></div>
 
