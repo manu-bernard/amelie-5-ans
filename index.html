@@ -108,7 +108,7 @@ body.open .rb{stroke-dashoffset:0!important}
 #lite{left:-30%;top:-40%;width:160%;height:180%;background:radial-gradient(circle at 50% 50%,rgba(255,252,235,.13) 0,rgba(255,252,235,.04) 30%,rgba(255,252,235,0) 52%);will-change:transform}
 #vig{background:radial-gradient(ellipse at 50% 46%,rgba(40,20,90,0) 52%,rgba(40,20,90,.34) 100%)}
 #grain{opacity:.2;background-size:220px 220px}
-#hint{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);background:rgba(58,40,110,.72);color:#fff;font-weight:500;font-size:15px;padding:9px 18px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .8s;pointer-events:none}
+#hint{display:none;position:absolute;left:50%;bottom:7%;transform:translateX(-50%);background:rgba(58,40,110,.72);color:#fff;font-weight:500;font-size:15px;padding:9px 18px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .8s;pointer-events:none}
 #hint.on{opacity:1}
 #mute{position:absolute;left:max(12px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;border:0;background:rgba(58,40,110,.4);color:#fff;font-size:19px;line-height:40px;opacity:0;pointer-events:none;transition:opacity 1s}
 body.open #mute{opacity:.85;pointer-events:auto}
@@ -127,7 +127,7 @@ body.open #mute{opacity:.85;pointer-events:auto}
 #seal{position:absolute;left:50%;top:57%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9dbb,#f0447e 62%,#c92b66);box-shadow:0 4px 0 #a81f52,0 8px 14px rgba(60,10,40,.4),inset 0 0 0 3px rgba(255,255,255,.35);cursor:pointer;animation:sealp 1.5s ease-in-out infinite;padding:0;transition:transform .35s cubic-bezier(.5,-0.6,.7,1),opacity .3s .1s}
 #seal svg{position:absolute;left:22%;top:24%;width:56%;height:56%}
 @keyframes sealp{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.13)}}
-.tap{margin-top:22px;color:#fff;font-size:20px;font-weight:500;letter-spacing:.02em;text-shadow:0 2px 6px rgba(25,12,60,.5);transition:opacity .3s}
+.tap{margin-top:18px;color:#fff;font-size:26px;font-weight:500;letter-spacing:.02em;text-shadow:0 2px 6px rgba(25,12,60,.5);transition:opacity .3s}
 .tap span{display:inline-block;animation:tapb 1.2s ease-in-out infinite}
 @keyframes tapb{0%,100%{transform:translateY(2px)}50%{transform:translateY(-6px)}}
 body.opening .env{animation:envout 1.3s cubic-bezier(.55,0,.85,.45) forwards}
@@ -141,7 +141,7 @@ body.opening #burst{opacity:1;transform:scale(5)}
 body.opening .tap{opacity:0}
 #flash{position:absolute;left:0;top:0;width:100%;height:100%;z-index:60;background:radial-gradient(circle,#fff 0,#fff6d2 70%,#ffe9b0 100%);opacity:0;pointer-events:none;transition:opacity 1.5s ease-out}
 body.flash #flash{opacity:1;transition:opacity .55s ease-in}
-#root.short .tap{margin-top:12px;font-size:17px}
+#root.short .tap{margin-top:10px;font-size:22px}
 #root.short .env{width:min(calc(var(--W,100vw)*.8),calc(var(--H,100vh)*.96))}
 </style>
 </head>
@@ -187,7 +187,7 @@ body.flash #flash{opacity:1;transition:opacity .55s ease-in}
     </svg>
     <button id="seal" aria-label="Ouvrir la lettre"><svg viewBox="0 0 100 100"><path d="M50,88 C4,52 12,10 50,30 C88,10 96,52 50,88Z" fill="#fff5f8"/></svg></button>
   </div>
-  <div class="tap">Touche le cœur <span>👆</span></div>
+  <div class="tap"><span>👆</span></div>
 </div>
 <div id="flash"></div>
 
@@ -793,7 +793,7 @@ function chaletShow(){
   TM.push(setTimeout(chaletReset,7400));
 }
 function chaletReset(){chaletBusy=false;famEl.classList.remove('out');famEl.style.transform='translateY(.46em)';[dogEl,cat1El,cat2El].forEach(e=>{e.classList.remove('go');e.style.transform='none';});}
-function toast(txt,ms){hint.textContent=txt;hint.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>hint.classList.remove('on'),ms||3000);}
+function toast(){}
 function tap(e){
   if(!document.body.classList.contains('open'))return;
   if(AC&&AC.state==='suspended')AC.resume();
@@ -852,8 +852,6 @@ function openCard(){
   TM.push(setTimeout(()=>{letter.style.display='none';document.body.classList.add('open');t0=performance.now();last=t0;openAt=t0;base=null;fd=null;confetti();},1480));
   TM.push(setTimeout(()=>document.body.classList.remove('flash'),1560));
   TM.push(setTimeout(tune,3300));
-  TM.push(setTimeout(()=>{hint.textContent=gyro?'Bouge le téléphone pour explorer ✨':'Glisse ton doigt pour explorer ✨';hint.classList.add('on');},5600));
-  TM.push(setTimeout(()=>hint.classList.remove('on'),11500));
 }
 function closeCard(){
   if(closing||!document.body.classList.contains('open')||performance.now()-openAt<3000)return;closing=true;
