@@ -143,6 +143,14 @@ body.opening #flapB{transform:scaleY(-1)}
 body.opening #card{transform:translateY(-170px)}
 body.opening #burst{opacity:1;transform:scale(5)}
 body.opening .tap{opacity:0}
+#setup{position:absolute;left:0;top:0;width:100%;height:100%;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 42%,#8d7be0 0,#5a48b4 45%,#33276f 100%);transition:opacity .5s}
+#sbtn{position:relative;width:112px;height:112px;border-radius:50%;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ff9dbb,#f0447e 62%,#c92b66);box-shadow:0 4px 0 #a81f52,0 8px 14px rgba(60,10,40,.4),inset 0 0 0 3px rgba(255,255,255,.35);animation:sbp 1.5s ease-in-out infinite}
+@keyframes sbp{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+#sbtn svg{position:absolute;left:21%;top:21%;width:58%;height:58%}
+#slab{margin-top:16px;color:#fff;font-size:16px;font-weight:500;letter-spacing:.03em;opacity:.9}
+#sdots{margin-top:12px}
+#sdots i{display:inline-block;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.32);margin:0 5px}
+#sdots i.on{background:#fff}
 #flash{position:absolute;left:0;top:0;width:100%;height:100%;z-index:60;background:radial-gradient(circle,#fff 0,#fff6d2 70%,#ffe9b0 100%);opacity:0;pointer-events:none;transition:opacity 1.5s ease-out}
 body.flash #flash{opacity:1;transition:opacity .55s ease-in}
 #root.short .tap{margin-top:10px;font-size:22px}
@@ -194,6 +202,7 @@ body.flash #flash{opacity:1;transition:opacity .55s ease-in}
     <button id="seal" aria-label="Ouvrir la lettre"><svg viewBox="0 0 100 100"><path d="M50,88 C4,52 12,10 50,30 C88,10 96,52 50,88Z" fill="#fff5f8"/></svg></button>
   </div>
 </div>
+<div id="setup"><button id="sbtn" aria-label="Autoriser"><svg id="sico" viewBox="0 0 100 100"></svg></button><div id="slab"></div><div id="sdots"><i></i><i></i></div></div>
 <div id="flash"></div>
 
 <script>
@@ -412,12 +421,13 @@ const balls=[];
 
 /* le petit mot */
 g=G(.4,23,'drop',4.4);
-{const t=P(g,1432,236,372,10,null,{cls:'tag',anim:'sway2 6s ease-in-out infinite',style:'height:auto;transform-origin:50% -1.56em;'});
+{const t=P(g,1366,236,372,10,null,{cls:'tag',anim:'sway2 6s ease-in-out infinite',style:'height:auto;transform-origin:50% -1.56em;'});
  t.innerHTML='<b>Joyeux 5 ans !</b><span>Mercredi, on va tous les deux choisir ton cadeau.</span><i>Parrain ♥</i><svg class="ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="rgba(255,248,234,.92)"/><circle class="rbg" cx="20" cy="20" r="16"/><circle class="rfg" cx="20" cy="20" r="16"/><path d="M11,14 h18 v12 h-18z M11,14 l9,7 l9,-7" fill="none" stroke="#e2548a" stroke-width="1.8" stroke-linejoin="round"/></svg>';t.style.pointerEvents='auto';t.id='tag';}
 
 /* le rayon du premier plan */
 g=G(.74,26,'left',1.3);
-P(g,270,280,400,600,shelf(286,330,366,532,5,nearT,[1,2])+`<rect x="612" y="322" width="40" height="540" fill="url(#gRim)" opacity=".9"/><rect x="649" y="318" width="4" height="544" rx="2" fill="#fff8d0"/>`);
+P(g,270,280,400,600,shelf(286,330,366,532,5,nearT,[1,2]));
+const rimEl=P(g,612,318,44,548,`<rect x="612" y="322" width="40" height="540" fill="url(#gRim)" opacity=".9"/><rect x="649" y="318" width="4" height="544" rx="2" fill="#fff8d0"/>`);
 P(g,446,430,130,130,null,{cls:'halo',anim:'glowp 2.2s ease-in-out infinite',style:'opacity:.8;'});
 const bookEl=P(g,470,452,84,94,`<g transform="rotate(-6 511 540)"><g filter="url(#sh2)"><rect x="487" y="463" width="56" height="77" rx="4" fill="#f6efdc"/><path d="M500,530 v22 l6,-6 l6,6 v-22z" fill="#ff5d7a"/><rect x="482" y="460" width="56" height="78" rx="5" fill="#1f9a94"/><rect x="482" y="460" width="10" height="78" rx="4" fill="#166f6c"/></g>
  <rect x="495" y="466" width="37" height="66" rx="3" fill="none" stroke="#ffd66e" stroke-width="2"/>
@@ -571,7 +581,7 @@ $('#grain').style.backgroundImage="url(\"data:image/svg+xml;utf8,"+encodeURIComp
 /* ---------- mise en page ---------- */
 let W=0,H=0,S=.5,SL=0,ST=0,portrait=false,rot=90,dpr=1,prevKey='',fadeT=0;
 try{const r0=+localStorage.getItem('amelie-rot');if(r0===90||r0===-90)rot=r0;}catch(e){}
-root.appendChild(document.getElementById('letter'));root.appendChild(document.getElementById('flash'));
+root.appendChild(document.getElementById('letter'));root.appendChild(document.getElementById('setup'));root.appendChild(document.getElementById('flash'));
 function layout(){
   const vw=window.innerWidth,vh=window.innerHeight;portrait=vh>vw;
   const key=portrait?'p'+rot:'l';
@@ -623,16 +633,10 @@ function onOri(e){
 }
 let gx=0,gy=0,gyroSide=false,fd=null;
 function askMotion(){
-  try{
-    const D=window.DeviceOrientationEvent;
-    if(D&&typeof D.requestPermission==='function'){D.requestPermission().then(r=>{if(r==='granted')addEventListener('deviceorientation',onOri);}).catch(()=>{});}
-    else if(D){addEventListener('deviceorientation',onOri);}
-  }catch(e){}
-  try{
-    const M=window.DeviceMotionEvent;
-    if(M&&typeof M.requestPermission==='function'){M.requestPermission().then(r=>{if(r==='granted')addEventListener('devicemotion',onMot);}).catch(()=>{});}
-    else if(M){addEventListener('devicemotion',onMot);}
-  }catch(e){}
+  const one=(E,name,fn)=>{try{
+    if(E&&typeof E.requestPermission==='function')return E.requestPermission().then(r=>{if(r==='granted')addEventListener(name,fn);}).catch(()=>{});
+    if(E)addEventListener(name,fn);}catch(e){}return Promise.resolve();};
+  return Promise.all([one(window.DeviceOrientationEvent,'deviceorientation',onOri),one(window.DeviceMotionEvent,'devicemotion',onMot)]);
 }
 /* secouer le téléphone : boule à neige */
 let shakeN=0,shakeT=0,lastA=null,snowUntil=0;const flakes=[];
@@ -705,9 +709,9 @@ function audioInit(){
 let micStream=null,micState='',an=null,fbuf=null,blowT=0,flameOn=true;
 const DBG=/[?&]micro/.test(location.search);let dbgEl=null,dbgMax=-999;
 function askMic(){
-  if(micState||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;micState='ask';
+  if(micState||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return Promise.resolve();micState='ask';
   try{if(navigator.audioSession)navigator.audioSession.type='play-and-record';}catch(e){}
-  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
+  return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
     .then(st=>{micStream=st;micState='on';hookMic();})
     .catch(()=>{micState='off';try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}});
 }
@@ -838,7 +842,8 @@ function bookTap(){
 }
 /* le cadeau est timide : on le touche, sa lumière recule vers la gauche et pâlit, puis revient tout doucement */
 function shySet(n,slow){shy=n;const tr=slow?'transform 1.7s ease-in-out,opacity 1.7s ease-in-out':'transform .7s cubic-bezier(.3,0,.3,1),opacity .7s ease-out';
-  [gw,spw].forEach(e=>{e.style.transition=tr;e.style.transform=n?'translateX('+(-n*.32).toFixed(2)+'em) scale('+(1-n*.1).toFixed(2)+')':'none';e.style.opacity=String(1-n*.2);});}
+  [gw,spw].forEach(e=>{e.style.transition=tr;e.style.transform=n?'translateX('+(-n*.32).toFixed(2)+'em) scale('+(1-n*.1).toFixed(2)+')':'none';e.style.opacity=String(1-n*.2);});
+  rimEl.style.transition=tr;rimEl.style.opacity=String(Math.max(.04,1-n*.27));}
 function shyTap(){
   const t=AC?AC.currentTime:0;burst(EX+14,GY,.62,10-shy*2,['#fff6c0','#ffe37a','#fff'],150);
   shySet(Math.min(4,shy+1));if(AC){const f=[N.A6,N.G6,N.E6,N.D6][shy-1];bell(f,t,.11,1.2);bell(f*.75,t+.12,.07,1.2);}
@@ -952,6 +957,14 @@ function closeCard(){
  tg.addEventListener('pointerdown',()=>{stop();tg.classList.add('hold');hT=setTimeout(()=>{stop();closeCard();},3000);});
  ['pointerup','pointercancel','pointerleave'].forEach(n=>tg.addEventListener(n,stop));
  addEventListener('pointerup',stop);}
+/* écran de préparation : 1er toucher = mouvement, 2e toucher = micro, puis l'enveloppe */
+{const su=$('#setup'),ico=$('#sico'),lab=$('#slab'),dots=su.querySelectorAll('#sdots i');let step=0,busy=false;
+ const ICO=['<rect x="34" y="18" width="32" height="64" rx="8" fill="none" stroke="#fff" stroke-width="6" transform="rotate(-18 50 50)"/><path d="M13,37 q-9,13 0,26 M87,37 q9,13 0,26" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>',
+            '<rect x="38" y="12" width="24" height="46" rx="12" fill="#fff"/><path d="M25,46 a25,25 0 0 0 50,0 M50,71 v14 M35,87 h30" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'],LAB=['Mouvement','Micro'];
+ const show=()=>{ico.innerHTML=ICO[step];lab.textContent=LAB[step];dots.forEach((d,k)=>d.classList.toggle('on',k<=step));};
+ const next=()=>{if(!busy)return;busy=false;step++;if(step>=2){su.style.opacity='0';su.style.pointerEvents='none';setTimeout(()=>su.remove(),520);}else show();};
+ show();
+ $('#sbtn').addEventListener('click',()=>{if(busy){next();return;}busy=true;const mine=step;Promise.resolve(step===0?askMotion():askMic()).then(()=>setTimeout(()=>{if(step===mine)next();},220));});}
 $('#seal').addEventListener('click',openCard);
 $('#env').addEventListener('click',openCard);
 })();
