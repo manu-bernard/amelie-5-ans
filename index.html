@@ -77,6 +77,11 @@ body.open .rb{stroke-dashoffset:0!important}
 .tag{background:#fff8ea;border-radius:.14em;padding:.2em .24em .2em;color:#6a4a86;text-align:center;box-shadow:0 .05em .12em rgba(42,23,80,.3);line-height:1.2}
 .tag:before{content:"";position:absolute;left:50%;top:-1.6em;width:.03em;height:1.68em;background:#fff;opacity:.8}
 .tag:after{content:"";position:absolute;left:50%;top:.07em;width:.1em;height:.1em;margin-left:-.035em;border-radius:50%;background:#e9c9da}
+.tag .ring{position:absolute;left:50%;top:50%;width:1.5em;height:1.5em;margin:-.75em 0 0 -.75em;opacity:0;transition:opacity .2s;pointer-events:none}
+.tag .rbg,.tag .rfg{fill:none;stroke-width:3.2;stroke:#f3d7e2}
+.tag .rfg{stroke:#e2548a;stroke-linecap:round;stroke-dasharray:100.6;stroke-dashoffset:100.6;transform:rotate(-90deg);transform-origin:20px 20px}
+.tag.hold .ring{opacity:1;transition:opacity .25s .4s}
+.tag.hold .rfg{stroke-dashoffset:0;transition:stroke-dashoffset 3s linear}
 .tag b{display:block;font-size:.44em;font-weight:700;color:#e2548a;margin-top:.3em}
 .tag span{display:block;font-size:.265em;font-weight:500;margin-top:.35em}
 .tag i{display:block;font-family:'Caveat','Fredoka',cursive;font-style:normal;font-weight:700;font-size:.44em;color:#8a5a3a;margin-top:.15em}
@@ -360,7 +365,7 @@ const balls=[];
 /* le petit mot */
 g=G(.4,23,'drop',4.4);
 {const t=P(g,1432,236,372,10,null,{cls:'tag',anim:'sway2 6s ease-in-out infinite',style:'height:auto;transform-origin:50% -1.56em;'});
- t.innerHTML='<b>Joyeux 5 ans !</b><span>Mercredi, on va tous les deux choisir ton cadeau.</span><i>Parrain ♥</i>';}
+ t.innerHTML='<b>Joyeux 5 ans !</b><span>Mercredi, on va tous les deux choisir ton cadeau.</span><i>Parrain ♥</i><svg class="ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="rgba(255,248,234,.92)"/><circle class="rbg" cx="20" cy="20" r="16"/><circle class="rfg" cx="20" cy="20" r="16"/><path d="M11,14 h18 v12 h-18z M11,14 l9,7 l9,-7" fill="none" stroke="#e2548a" stroke-width="1.8" stroke-linejoin="round"/></svg>';t.style.pointerEvents='auto';t.id='tag';}
 
 /* le rayon du premier plan */
 g=G(.74,26,'left',1.3);
@@ -380,21 +385,20 @@ P(sc,940,850,272,36,'<ellipse cx="1076" cy="868" rx="126" ry="13" fill="#2a5a3c"
 const duo=P(sc,700,340,560,560,null,{origin:[985,866]});duo.dataset.tap='duo';
 {const a1=P(duo,770,540,230,340,null,{origin:[890,866],style:'transform:translate(-.26em,0) scale(1.17);'});
  const a2=P(a1,770,540,230,340,null,{anim:'hop 3.4s ease-in-out infinite',style:'filter:drop-shadow(.018em 0 0 #fff) drop-shadow(-.018em 0 0 #fff) drop-shadow(0 .018em 0 #fff) drop-shadow(0 -.018em 0 #fff) drop-shadow(0 .05em .07em rgba(42,23,80,.5));'});
- P(a2,900,660,90,90,`<path d="M920,686 Q952,700 970,733" fill="none" stroke="${SK2}" stroke-width="13" stroke-linecap="round"/>`);}
+ P(a2,900,660,90,90,`<path d="M920,686 Q946,700 961,730" fill="none" stroke="${SK2}" stroke-width="13" stroke-linecap="round"/>`);}
 P(duo,930,470,290,410,`
  <ellipse cx="1040" cy="862" rx="34" ry="13" fill="#2c2836"/><ellipse cx="1112" cy="862" rx="34" ry="13" fill="#2c2836"/>
  <g filter="url(#sh2)"><path d="M1006,725 L1014,852 L1068,852 L1072,725Z" fill="#3e4670"/><path d="M1080,725 L1084,852 L1138,852 L1146,725Z" fill="#394066"/></g>
  <g filter="url(#sh)">
  <path d="M1168,548 C1196,600 1200,660 1192,708" stroke="#7d5034" stroke-width="50" stroke-linecap="round" fill="none"/>
- <path d="M984,548 C962,600 960,650 968,684" stroke="#7d5034" stroke-width="50" stroke-linecap="round" fill="none"/>
+ <path d="M984,548 C958,600 950,648 952,682" stroke="#7d5034" stroke-width="50" stroke-linecap="round" fill="none"/>
  </g>
- <circle cx="1193" cy="726" r="17" fill="${SK}"/>
+ <circle cx="1193" cy="726" r="17" fill="${SK}"/><circle cx="950" cy="710" r="17" fill="${SK}"/>
  <g filter="url(#sh)"><path d="M972,560 C972,508 1020,492 1076,492 C1132,492 1180,508 1180,560 L1196,700 C1200,742 1160,752 1076,752 C992,752 952,742 956,700Z" fill="#8b5a3a"/></g>
  <path d="M957,712 C956,742 992,752 1076,752 C1160,752 1196,742 1195,712 C1160,728 992,728 957,712Z" fill="#754a30"/>
  <g filter="url(#sh2)"><path d="${heart(1076,640,56)}" fill="#9c6b4c"/></g>
  <g filter="url(#sh2)"><path d="M1016,508 C1020,562 1050,584 1076,584 C1102,584 1132,562 1136,508 C1110,494 1042,494 1016,508Z" fill="#7a4d31"/></g>
- <path d="M1180,560 L1194,690" stroke="#b07a52" stroke-width="5" stroke-linecap="round" opacity=".5"/>
- <g filter="url(#sh2)"><circle cx="958" cy="712" r="17" fill="${SK}"/></g>`,{origin:[1076,866],anim:'breathe 4.5s ease-in-out infinite'});
+ <path d="M1180,560 L1194,690" stroke="#b07a52" stroke-width="5" stroke-linecap="round" opacity=".5"/>`,{origin:[1076,866],anim:'breathe 4.5s ease-in-out infinite'});
 P(duo,1000,372,150,150,`
  <rect x="1054" y="478" width="44" height="34" rx="10" fill="#7a4d31"/>
  <ellipse cx="1021" cy="452" rx="9" ry="13" fill="${SK}"/><ellipse cx="1131" cy="452" rx="9" ry="13" fill="${SK}"/>
@@ -532,6 +536,8 @@ function rotM(a,b,c){const k=Math.PI/180,cA=Math.cos(a*k),sA=Math.sin(a*k),cB=Ma
 function onOri(e){
   if(e.beta==null||e.gamma==null)return;
   const R=rotM(e.alpha||0,e.beta,e.gamma);
+  /* écran vers le bas et immobile : on referme la lettre */
+  if(R[8]<-.9){const tn=performance.now();if(!fd||fd.n[0]*R[2]+fd.n[1]*R[5]+fd.n[2]*R[8]<.9976)fd={t:tn,n:[R[2],R[5],R[8]]};else if(tn-fd.t>1200){fd=null;closeCard();}}else fd=null;
   const downX=-R[6],downY=-R[7];
   /* de quel côté le téléphone est couché */
   if(Math.abs(downX)>.45&&Math.abs(downX)>Math.abs(downY)){const s=downX<0?-1:1;if(s!==dsign){dsign=s;base=null;if(portrait){rot=dsign<0?90:-90;layout();}}}
@@ -549,7 +555,7 @@ function onOri(e){
   gx=clamp((sx-cen.x)/RNG,-1,1);gy=clamp(-(sy-cen.y)/RNG,-1,1);
   gyro=true;gyroT=performance.now();
 }
-let gx=0,gy=0,gyroSide=false;
+let gx=0,gy=0,gyroSide=false,fd=null;
 function askMotion(){
   try{
     const D=window.DeviceOrientationEvent;
@@ -596,7 +602,7 @@ let AC=null,bus=null,master=null,muted=false,tuneUntil=0;
 function audioInit(){
   try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
   try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();
-    master=AC.createGain();master.gain.value=.55;master.connect(AC.destination);
+    master=AC.createGain();master.gain.value=muted?0:.55;master.connect(AC.destination);
     bus=AC.createGain();bus.connect(master);
     const dl=AC.createDelay(1);dl.delayTime.value=.27;const fb=AC.createGain();fb.gain.value=.3;const wet=AC.createGain();wet.gain.value=.32;
     bus.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(master);
@@ -696,18 +702,37 @@ requestAnimationFrame(frame);
 /* ---------- ouverture de la lettre ---------- */
 const letter=$('#letter');
 for(let i=0;i<22;i++){const e=document.createElement('div');e.className='ls';e.style.cssText='left:'+(Math.random()*96+2)+'%;top:'+(Math.random()*92+2)+'%;animation-delay:'+(-Math.random()*3)+'s;animation-duration:'+(1.8+Math.random()*2.4)+'s;transform:scale('+(.5+Math.random())+')';e.innerHTML='<svg viewBox="-10 -10 20 20" width="100%" height="100%"><path d="'+star4(0,0,10)+'" fill="#fff6d6"/></svg>';letter.insertBefore(e,letter.firstChild);}
-let opening=false;
+let opening=false,closing=false,openAt=0;const TM=[];
 function openCard(){
   if(opening)return;opening=true;
   askMotion();audioInit();
   document.body.classList.add('opening');sfxOpen();
-  setTimeout(()=>document.body.classList.add('flash'),850);
-  setTimeout(()=>{letter.style.display='none';document.body.classList.add('open');t0=performance.now();last=t0;base=null;confetti();},1480);
-  setTimeout(()=>document.body.classList.remove('flash'),1560);
-  setTimeout(tune,3300);
-  setTimeout(()=>{hint.textContent=gyro?'Bouge le téléphone pour explorer ✨':'Glisse ton doigt pour explorer ✨';hint.classList.add('on');},5600);
-  setTimeout(()=>hint.classList.remove('on'),11500);
+  TM.push(setTimeout(()=>document.body.classList.add('flash'),850));
+  TM.push(setTimeout(()=>{letter.style.display='none';document.body.classList.add('open');t0=performance.now();last=t0;openAt=t0;base=null;fd=null;confetti();},1480));
+  TM.push(setTimeout(()=>document.body.classList.remove('flash'),1560));
+  TM.push(setTimeout(tune,3300));
+  TM.push(setTimeout(()=>{hint.textContent=gyro?'Bouge le téléphone pour explorer ✨':'Glisse ton doigt pour explorer ✨';hint.classList.add('on');},5600));
+  TM.push(setTimeout(()=>hint.classList.remove('on'),11500));
 }
+function closeCard(){
+  if(closing||!document.body.classList.contains('open')||performance.now()-openAt<3000)return;closing=true;
+  TM.forEach(clearTimeout);TM.length=0;clearTimeout(toastT);
+  if(AC){try{whoosh(AC.currentTime,.5,2600,300,.2);}catch(e){}const old=AC;AC=null;bus=null;master=null;tuneUntil=0;setTimeout(()=>{try{old.close();}catch(e){}},750);}
+  document.body.classList.add('flash');
+  setTimeout(()=>{
+    document.body.classList.remove('open','opening');letter.style.display='';parts.length=0;hint.classList.remove('on');
+    balls.forEach(B=>{B.gone=false;B.w.style.animation='';B.b.style.transformOrigin='50% 95.65%';B.b.style.animation=B.bob;});
+    const tg=$('#tag');if(tg)tg.classList.remove('hold');
+    opening=false;closing=false;fd=null;
+    setTimeout(()=>document.body.classList.remove('flash'),80);
+  },620);
+}
+/* secours : appui long de 3 s sur le petit mot */
+{const tg=$('#tag');let hT=0;
+ const stop=()=>{clearTimeout(hT);hT=0;tg.classList.remove('hold');};
+ tg.addEventListener('pointerdown',()=>{stop();tg.classList.add('hold');hT=setTimeout(()=>{stop();closeCard();},3000);});
+ ['pointerup','pointercancel','pointerleave'].forEach(n=>tg.addEventListener(n,stop));
+ addEventListener('pointerup',stop);}
 $('#seal').addEventListener('click',openCard);
 $('#env').addEventListener('click',openCard);
 })();
